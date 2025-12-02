@@ -99,3 +99,29 @@ VALUES
 (10, 1, 1),
 (10, 3, 1),
 (10, 4, 1);
+
+INSERT INTO payment (payment_id, order_id, method, payment_status)
+VALUES
+(1, 1,  'QR',          TRUE),
+(2, 2,  'Credit Card', TRUE),
+(3, 3,  'Cash',        TRUE),
+(4, 4,  'QR',          TRUE),
+(5, 5,  'Credit Card', TRUE),
+(6, 6,  'QR',          TRUE),
+(7, 7,  'Cash',        TRUE),
+(8, 8,  'QR',          TRUE),
+(9, 9,  'Credit Card', TRUE),
+(10,10, 'QR',          TRUE);
+
+INSERT INTO work_order (workorder_id, order_id, employee_id, status)
+VALUES
+(1,  1, 1, TRUE),
+(2,  2, 2, TRUE),
+(3,  3, 1, FALSE),
+(4,  4, 2, TRUE),
+(5,  5, 1, FALSE),
+(6,  6, 2, FALSE),
+(7,  7, 1, TRUE),
+(8,  8, 2, TRUE), 
+(9,  9, 1, FALSE),  
+(10,10,2, FALSE);   

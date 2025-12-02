@@ -68,10 +68,12 @@ CREATE TABLE payment (
 );
 
 CREATE TABLE work_order (
-  workorder_id  INTEGER PRIMARY KEY,
-  order_id      INTEGER,
-  employee_id   INTEGER,
-  status        VARCHAR,
+  workorder_id       INTEGER PRIMARY KEY,
+  order_id           INTEGER,
+  employee_id        INTEGER,
+  status             BOOLEAN DEFAULT FALSE,
+  created_at         TIMESTAMP DEFAULT NOW(),
+  datetime_completed TIMESTAMP DEFAULT NULL,
   FOREIGN KEY (order_id) REFERENCES "order"(order_id),
   FOREIGN KEY (employee_id) REFERENCES employee(employee_id)
 );
