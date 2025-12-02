@@ -29,13 +29,15 @@ VALUES
 (19, 'Peony Pink', 30.00),
 (20, 'Peony White', 30.50);
 
-INSERT INTO item (item_id, flower_id, name, type, price)
+INSERT INTO item (item_id, name, type, price)
 VALUES
-(1, 1,  'Romantic Red Bouquet',      'bouquet', 890.00),
-(2, 4,  'Sunshine Mix Bouquet',      'bouquet', 750.00),
-(3, 10, 'Elegant White Lily Vase',   'vase',    950.00),
-(4, 7,  'Pastel Dream Flower Box',   'box',     1200.00),
-(5, 9,  'Classic Orchid Arrangement','arrangement', 1500.00); 
+(1,   'Romantic Red Bouquet',      'bouquet', 890.00),
+(2,   'Sunshine Mix Bouquet',      'bouquet', 750.00),
+(3,   'Elegant White Lily Vase',   'vase',    950.00),
+(4,   'Pastel Dream Flower Box',   'box',     1200.00),
+(5,   'Classic Orchid Arrangement','arrangement', 1500.00),
+(6,   'Red Rose Bouquet',          'bouquet', 890.00); 
+
 
 INSERT INTO item_flower (item_id, flower_id, quantity)
 VALUES
@@ -51,3 +53,49 @@ VALUES
 (5, 9, 3),
 (5, 8, 2),
 (6, 1, 10);
+
+INSERT INTO employee (employee_id, fullname, surname, birthday, phone_number, date_hired, email, address)
+VALUES
+(1, 'Sirin', 'Chatmongkol', '1997-04-18', '0811122233', '2023-06-01', 'sirin.c@example.com', 'Bangkok, Thailand'),
+(2, 'Mark', 'Thanaset', '1994-10-09', '0894455667', '2022-11-15', 'mark.t@example.com', 'Nonthaburi, Thailand');
+
+INSERT INTO "order" (order_id, customer_id, order_date)
+VALUES
+(1, 1, '2025-01-05'),
+(2, 2, '2025-01-06'),
+(3, 3, '2025-01-07'),
+(4, 1, '2025-01-10'),
+(5, 4, '2025-01-12'),
+(6, 5, '2025-01-14'),
+(7, 3, '2025-01-15'),
+(8, 2, '2025-01-20'),
+(9, 4, '2025-01-21'),
+(10, 5, '2025-01-22');
+
+INSERT INTO order_item (order_id, item_id, quantity)
+VALUES
+-- Order 1
+(1, 1, 1),
+-- Order 2
+(2, 2, 1),
+(2, 4, 1),
+-- Order 3
+(3, 5, 1),
+-- Order 4
+(4, 3, 1),
+-- Order 5
+(5, 1, 2),
+-- Order 6
+(6, 4, 1),
+(6, 3, 1),
+-- Order 7
+(7, 2, 1),
+-- Order 8
+(8, 5, 2),
+-- Order 9
+(9, 1, 1),
+(9, 2, 1),
+-- Order 10
+(10, 1, 1),
+(10, 3, 1),
+(10, 4, 1);
