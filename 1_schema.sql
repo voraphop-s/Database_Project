@@ -31,7 +31,6 @@ CREATE TABLE "employee" (
 
 CREATE TABLE "item" (
   "item_id" integer PRIMARY KEY,
-  "flower_id" integer,
   "name" varchar,
   "type" varchar,
   "price" decimal
@@ -64,6 +63,13 @@ CREATE TABLE "flower" (
   "cost" decimal
 );
 
+CREATE TABLE item_flower (
+  item_id   integer,
+  flower_id integer,
+  quantity  integer,
+  PRIMARY KEY (item_id, flower_id)
+);
+
 ALTER TABLE "order"
   ADD FOREIGN KEY ("item_id") REFERENCES "item" ("item_id");
 
@@ -85,6 +91,9 @@ ALTER TABLE "work_order"
 ALTER TABLE "work_order"
   ADD FOREIGN KEY ("employee_id") REFERENCES "employee" ("employee_id");
 
-ALTER TABLE "item"
+ALTER TABLE "item_flower"
+  ADD FOREIGN KEY ("item_id") REFERENCES "item" ("item_id");
+
+ALTER TABLE "item_flower"
   ADD FOREIGN KEY ("flower_id") REFERENCES "flower" ("flower_id");
 
