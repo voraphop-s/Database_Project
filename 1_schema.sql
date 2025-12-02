@@ -12,7 +12,6 @@ CREATE TABLE customer (
 CREATE TABLE "order" (
   order_id     INTEGER PRIMARY KEY,
   customer_id  INTEGER,
-  description  VARCHAR,
   order_date   DATE,
   total_price  DECIMAL,
   FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
