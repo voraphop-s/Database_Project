@@ -62,11 +62,9 @@ CREATE TABLE order_item (
 CREATE TABLE payment (
   payment_id     INTEGER PRIMARY KEY,
   order_id       INTEGER,
-  customer_id    INTEGER,
   method         VARCHAR,
   payment_status BOOLEAN,
-  FOREIGN KEY (order_id) REFERENCES "order"(order_id),
-  FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
+  FOREIGN KEY (order_id) REFERENCES "order"(order_id)
 );
 
 CREATE TABLE work_order (
