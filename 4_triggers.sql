@@ -20,6 +20,27 @@ $$ LANGUAGE plpgsql;
 
 -- TRIGGER
 CREATE TRIGGER trg_update_order_total
-AFTER INSERT OR UPDATE ON order_item
+AFTER INSERT OR UPDATE OR DELETE ON order_item
 FOR EACH ROW
 EXECUTE FUNCTION fn_update_order_total_trigger();
+
+-- TRIGGER FUNCTION: Auto update datetime_completed whenever workorder status is modified
+CREATE OR REPLACE FUNCTION fn_workorder_status_update()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.status = TRUE AND OLD.status = FALSE THEN
+        NEW.datetime_completed := NOW();
+    END IF;
+
+    IF NEW.status = FALSE AND OLD.status = TRUE THEN
+        NEW.datetime_completed := NULL;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+-- TRIGGER
+CREATE TRIGGER trg_workorder_status_update
+BEFORE UPDATE ON work_order
+FOR EACH ROW
+EXECUTE FUNCTION fn_workorder_status_update();
