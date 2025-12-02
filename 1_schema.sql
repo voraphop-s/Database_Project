@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS work_order, payment, shopping_cart, "order", item, flower, employee, customer CASCADE;
+
 CREATE TABLE "customer" (
   "customer_id" integer PRIMARY KEY,
   "fullname" varchar,
