@@ -64,18 +64,27 @@ CREATE TABLE "flower" (
   "cost" decimal
 );
 
-ALTER TABLE "item" ADD FOREIGN KEY ("item_id") REFERENCES "order" ("item_id");
+ALTER TABLE "order"
+  ADD FOREIGN KEY ("item_id") REFERENCES "item" ("item_id");
 
-ALTER TABLE "shopping_cart" ADD FOREIGN KEY ("order_id") REFERENCES "order" ("order_id");
+ALTER TABLE "shopping_cart"
+  ADD FOREIGN KEY ("order_id") REFERENCES "order" ("order_id");
 
-ALTER TABLE "payment" ADD FOREIGN KEY ("payment_id") REFERENCES "customer" ("customer_id");
+ALTER TABLE "payment"
+  ADD FOREIGN KEY ("customer_id") REFERENCES "customer" ("customer_id");
 
-ALTER TABLE "shopping_cart" ADD FOREIGN KEY ("cart_id") REFERENCES "payment" ("payment_id");
+ALTER TABLE "payment"
+  ADD FOREIGN KEY ("cart_id") REFERENCES "shopping_cart" ("cart_id");
 
-ALTER TABLE "order" ADD FOREIGN KEY ("customer_id") REFERENCES "customer" ("customer_id");
+ALTER TABLE "order"
+  ADD FOREIGN KEY ("customer_id") REFERENCES "customer" ("customer_id");
 
-ALTER TABLE "work_order" ADD FOREIGN KEY ("order_id") REFERENCES "order" ("order_id");
+ALTER TABLE "work_order"
+  ADD FOREIGN KEY ("order_id") REFERENCES "order" ("order_id");
 
-ALTER TABLE "work_order" ADD FOREIGN KEY ("employee_id") REFERENCES "employee" ("employee_id");
+ALTER TABLE "work_order"
+  ADD FOREIGN KEY ("employee_id") REFERENCES "employee" ("employee_id");
 
-ALTER TABLE "flower" ADD FOREIGN KEY ("flower_id") REFERENCES "item" ("flower_id");
+ALTER TABLE "item"
+  ADD FOREIGN KEY ("flower_id") REFERENCES "flower" ("flower_id");
+
