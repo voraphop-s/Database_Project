@@ -34,8 +34,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- FUNCTIONS: Calculate average time spent by customer
-CREATE OR REPLACE FUNCTION fn_avg_time_spent_by_customer(p_customer_id INT)
+-- FUNCTIONS: Calculate average time spent by employee
+CREATE OR REPLACE FUNCTION fn_avg_time_spent_by_employee(p_employee_id INT)
 RETURNS INTERVAL AS $$
 DECLARE
     v_avg INTERVAL;
@@ -43,8 +43,7 @@ BEGIN
     SELECT AVG(w.datetime_completed - w.created_at)
     INTO v_avg
     FROM work_order w
-    JOIN "order" o ON w.order_id = o.order_id
-    WHERE o.customer_id = p_customer_id
+    WHERE w.employee_id = p_employee_id
       AND w.datetime_completed IS NOT NULL;
 
     RETURN v_avg;
@@ -52,35 +51,39 @@ END;
 $$ LANGUAGE plpgsql;
 
 
--- FUNCTIONS: Calculate total work done by customer
-CREATE OR REPLACE FUNCTION fn_count_work_done_by_customer(p_customer_id INT)
+-- FUNCTIONS: Calculate total work done by employee
+CREATE OR REPLACE FUNCTION fn_count_work_done_by_employee(p_employee_id INT)
 RETURNS INT AS $$
 DECLARE
     v_count INT;
 BEGIN
     SELECT COUNT(*)
     INTO v_count
-    FROM work_order w
-    JOIN "order" o ON w.order_id = o.order_id
-    WHERE o.customer_id = p_customer_id
-      AND w.status = TRUE;  -- completed jobs only
+    FROM work_order
+    WHERE employee_id = p_employee_id
+      AND status = TRUE;
 
     RETURN v_count;
 END;
 $$ LANGUAGE plpgsql;
 
--- FUNCTIONS: Calculate paticular month work done by customer 
-CREATE OR REPLACE FUNCTION fn_count_work_done_by_customer(p_customer_id INT)
+-- FUNCTIONS: Calculate paticular month work done by employee 
+CREATE OR REPLACE FUNCTION fn_count_work_done_by_employee_month(
+    p_employee_id INT,
+    p_year INT,
+    p_month INT
+)
 RETURNS INT AS $$
 DECLARE
     v_count INT;
 BEGIN
     SELECT COUNT(*)
     INTO v_count
-    FROM work_order w
-    JOIN "order" o ON w.order_id = o.order_id
-    WHERE o.customer_id = p_customer_id
-      AND w.status = TRUE;  -- completed jobs only
+    FROM work_order
+    WHERE employee_id = p_employee_id
+      AND status = TRUE
+      AND EXTRACT(YEAR FROM datetime_completed) = p_year
+      AND EXTRACT(MONTH FROM datetime_completed) = p_month;
 
     RETURN v_count;
 END;
