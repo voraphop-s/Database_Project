@@ -309,3 +309,29 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+-- FUNCTIONS: To see all the item in the cart
+CREATE OR REPLACE FUNCTION fn_get_cart_items(p_order_id INT)
+RETURNS TABLE(
+    item_id INT,
+    item_name VARCHAR,
+    item_type VARCHAR,
+    price DECIMAL,
+    quantity INT,
+    subtotal DECIMAL
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        i.item_id,
+        i.name AS item_name,
+        i.type AS item_type,
+        i.price,
+        oi.quantity,
+        (i.price * oi.quantity) AS subtotal
+    FROM order_item oi
+    JOIN item i ON oi.item_id = i.item_id
+    WHERE oi.order_id = p_order_id
+    ORDER BY i.item_id;
+
+END;
+$$ LANGUAGE plpgsql;
