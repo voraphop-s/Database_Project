@@ -1,18 +1,4 @@
--- FUNCTIONS: Calculate Total Price by order_id
-CREATE OR REPLACE FUNCTION fn__order_total_price_by(p_order_id INT)
-RETURNS DECIMAL AS $$
-DECLARE
-    v_total DECIMAL;
-BEGIN
-    SELECT SUM(oi.quantity * i.price)
-    INTO v_total
-    FROM order_item AS oi
-    JOIN item AS i ON oi.item_id = i.item_id
-    WHERE oi.order_id = p_order_id;
-
-    RETURN v_total;
-END;
-$$ LANGUAGE plpgsql;
+-------------------------- FOR OWNER --------------------------
 
 -- FUNCTIONS: Calculate Total time spent by workorder_id
 CREATE OR REPLACE FUNCTION fn_get_workorder_time_spent(p_workorder_id INT)
@@ -67,7 +53,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- FUNCTIONS: Calculate paticular month work done by employee 
+-- FUNCTIONS: Calculate paticular month work done by employee
 CREATE OR REPLACE FUNCTION fn_count_work_done_by_employee_month(
     p_employee_id INT,
     p_year INT,
@@ -90,6 +76,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- FUNCTIONS: Calculate total revenue
+CREATE OR REPLACE FUNCTION fn_total_revenue(p_employee_id INT)
 RETURNS DECIMAL AS $$
 DECLARE
     v_revenue DECIMAL;
@@ -108,7 +95,7 @@ RETURNS DECIMAL AS $$
 DECLARE
     v_cost DECIMAL;
 BEGIN
-    SELECT 
+    SELECT
         SUM(oi.quantity * ifl.quantity * f.cost)
     INTO v_cost
     FROM order_item oi
@@ -183,6 +170,142 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+-------------------------- FOR EMPLOYEE --------------------------
 
+-- FUNCTIONS: Get total task by employee
+CREATE OR REPLACE FUNCTION fn_get_tasks_for_employee(p_employee_id INT)
+RETURNS TABLE (
+    workorder_id INT,
+    order_id INT,
+    status BOOLEAN,
+    created_at TIMESTAMP,
+    datetime_completed TIMESTAMP
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        w.workorder_id,
+        w.order_id,
+        w.status,
+        w.created_at,
+        w.datetime_completed
+    FROM work_order w
+    WHERE w.employee_id = p_employee_id
+    ORDER BY w.created_at ASC;
+END;
+$$ LANGUAGE plpgsql;
 
+-- FUNCTIONS: Show to do-list
+CREATE OR REPLACE FUNCTION fn_get_pending_tasks(p_employee_id INT)
+RETURNS TABLE (
+    workorder_id INT,
+    order_id INT,
+    created_at TIMESTAMP
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        w.workorder_id,
+        w.order_id,
+        w.created_at
+    FROM work_order w
+    WHERE w.employee_id = p_employee_id
+      AND w.status = FALSE
+    ORDER BY w.created_at ASC;
+END;
+$$ LANGUAGE plpgsql;
+
+-- FUNCTIONS: Show to completed-list
+CREATE OR REPLACE FUNCTION fn_get_completed_tasks(p_employee_id INT)
+RETURNS TABLE (
+    workorder_id INT,
+    order_id INT,
+    created_at TIMESTAMP,
+    datetime_completed TIMESTAMP
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        w.workorder_id,
+        w.order_id,
+        w.created_at,
+        w.datetime_completed
+    FROM work_order w
+    WHERE w.employee_id = p_employee_id
+      AND w.status = TRUE
+    ORDER BY w.datetime_completed DESC;
+END;
+$$ LANGUAGE plpgsql;
+
+-- FUNCTIONS: To let employee update work status
+CREATE OR REPLACE FUNCTION fn_update_work_status(
+    p_workorder_id INT,
+    p_status BOOLEAN
+)
+RETURNS VOID AS $$
+BEGIN
+    UPDATE work_order
+    SET status = p_status
+    WHERE workorder_id = p_workorder_id;
+
+END;
+$$ LANGUAGE plpgsql;
+
+-------------------------- FOR CUSTOMER --------------------------
+
+-- FUNCTIONS: Calculate Total Price by order_id
+CREATE OR REPLACE FUNCTION fn__order_total_price_by(p_order_id INT)
+RETURNS DECIMAL AS $$
+DECLARE
+    v_total DECIMAL;
+BEGIN
+    SELECT SUM(oi.quantity * i.price)
+    INTO v_total
+    FROM order_item AS oi
+    JOIN item AS i ON oi.item_id = i.item_id
+    WHERE oi.order_id = p_order_id;
+
+    RETURN v_total;
+END;
+$$ LANGUAGE plpgsql;
+
+-- FUNCTIONS: To view product details
+CREATE OR REPLACE FUNCTION fn_get_item_detail(p_item_id INT)
+RETURNS TABLE(
+    flower_name VARCHAR,
+    flower_quantity INT
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        f.name AS flower_name,
+        ifl.quantity AS flower_quantity
+    FROM item i
+    JOIN item_flower ifl ON i.item_id = ifl.item_id
+    JOIN flower f ON ifl.flower_id = f.flower_id
+    WHERE i.item_id = p_item_id;
+END;
+$$ LANGUAGE plpgsql;
+
+-- FUNCTIONS: To filter the item by flower_id
+CREATE OR REPLACE FUNCTION fn_get_items_by_flower_id(p_flower_id INT)
+RETURNS TABLE(
+    item_id INT,
+    item_name VARCHAR,
+    item_type VARCHAR,
+    price DECIMAL
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT DISTINCT
+        i.item_id,
+        i.name AS item_name,
+        i.type AS item_type,
+        i.price
+    FROM item i
+    JOIN item_flower ifl ON i.item_id = ifl.item_id
+    WHERE ifl.flower_id = p_flower_id
+    ORDER BY i.item_id;
+END;
+$$ LANGUAGE plpgsql;
 
